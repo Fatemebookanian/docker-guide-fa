@@ -2,6 +2,63 @@
 
 > راهنمای کامل Docker — از مفاهیم پایه تا استقرار سرویس‌ها در محیط تولید
 
+## ⚡ شروع سریع — دستورهای پرکاربرد
+
+> فهرست کامل دستورها در انتهای همین فایل، بخش «📝 خلاصه نهایی: دستورات کلیدی» آمده است.
+
+**📦 ایمیج**
+
+```bash
+docker pull nginx          # دریافت ایمیج
+docker images              # لیست ایمیج‌ها
+docker build -t app .      # ساخت ایمیج از Dockerfile
+docker rmi app             # حذف ایمیج
+```
+
+**🐳 کانتینر**
+
+```bash
+docker run -d --name web nginx   # ایجاد و اجرا در پس‌زمینه
+docker ps -a                     # لیست همه‌ی کانتینرها
+docker exec -it web bash         # ورود به کانتینر
+docker stop web                  # توقف ملایم
+```
+
+**📝 لاگ و بازرسی**
+
+```bash
+docker logs -f web         # دنبال‌کردن لاگ‌ها
+docker inspect web         # جزئیات کامل کانتینر
+docker stats               # مصرف منابع لحظه‌ای
+```
+
+**⚙️ Docker Compose**
+
+```bash
+docker compose up -d       # اجرای همه‌ی سرویس‌ها
+docker compose ps          # وضعیت سرویس‌ها
+docker compose logs -f     # لاگ سرویس‌ها
+docker compose down        # توقف و حذف
+```
+
+**💾 ولیوم و شبکه**
+
+```bash
+docker volume create data            # ایجاد ولیوم
+docker network create -d bridge net  # ایجاد شبکه
+docker network ls                    # لیست شبکه‌ها
+```
+
+**🧹 پاک‌سازی**
+
+```bash
+docker system prune -a     # پاک‌سازی کامل منابع بلااستفاده
+docker image prune         # حذف ایمیج‌های معلق
+docker container prune     # حذف کانتینرهای متوقف‌شده
+```
+
+---
+
 ## بخش صفر: DevOps و مبانی معماری نرم‌افزار
 
 ---
@@ -162,6 +219,29 @@
 
 ### 🔷 مفهوم: کانتینر در برابر ماشین مجازی (Container vs Virtual Machine)
 
+```mermaid
+graph TB
+  subgraph VM["ماشین مجازی (VM)"]
+    direction TB
+    A1["App A"] --> G1["Guest OS"]
+    A2["App B"] --> G2["Guest OS"]
+    G1 --> HV["Hypervisor"]
+    G2 --> HV
+    HV --> HOS1["Host OS"]
+    HOS1 --> INF1["زیرساخت / سخت‌افزار"]
+  end
+  subgraph CT["کانتینر (Container)"]
+    direction TB
+    C1["App A"] --> DE["Docker Engine"]
+    C2["App B"] --> DE
+    C3["App C"] --> DE
+    DE --> HOS2["Host OS — کرنل مشترک"]
+    HOS2 --> INF2["زیرساخت / سخت‌افزار"]
+  end
+```
+
+> کانتینرها کرنلِ میزبان را به اشتراک می‌گذارند و سبک‌اند؛ اما هر VM یک سیستم‌عاملِ مهمانِ کامل را به‌طور مجزا بوت می‌کند.
+
 🔸 تعریف کامل: بسیاری داکر را با ماشین مجازی (VM) اشتباه می‌گیرند، اما این دو تفاوتی بنیادین دارند. یک ماشین مجازی روی نرم‌افزاری به نام Hypervisor اجرا می‌شود و هر VM یک سیستم‌عامل کاملِ مهمان (Guest OS) را به‌طور مستقل بوت می‌کند؛ یعنی هر VM یک کرنل جداگانه دارد. اما یک کانتینر سیستم‌عامل جداگانه‌ای بوت نمی‌کند؛ بلکه فقط فرایندهای برنامه را اجرا می‌کند و کرنلِ سیستم‌عاملِ میزبان (Host) را با سایر کانتینرها به اشتراک می‌گذارد.
 
 🔸 چرا وجود دارد؟ چون بوت کردن یک سیستم‌عامل کامل برای هر برنامه پرهزینه است — هم از نظر زمان (دقایق) و هم از نظر منابع (گیگابایت‌ها رم و دیسک). کانتینر این سربار را حذف می‌کند: چون کرنل مشترک است، یک کانتینر در عرض چند ثانیه و با مصرف چند مگابایت بالا می‌آید.
@@ -231,6 +311,15 @@ docker run hello-world
 ---
 
 ### 🔷 مفهوم: چرخه‌ی کار داکر (Docker Workflow)
+
+```mermaid
+graph RL
+  DF["Dockerfile<br/>دستورالعمل ساخت"] -->|build| IMG["Image<br/>قالب فقط‌خواندنی"]
+  IMG -->|run| CON["Container<br/>نمونه‌ی در حال اجرا"]
+  IMG -->|push / pull| REG[("Registry")]
+```
+
+> با دستور `build` یک Dockerfile به Image تبدیل می‌شود و با `run` یک Image به Container؛ ایمیج‌ها در Registry ذخیره و به‌اشتراک گذاشته می‌شوند.
 
 🔸 تعریف کامل: کار با داکر تقریباً همیشه از یک چرخه‌ی سه‌مرحله‌ای پیروی می‌کند که درک آن، نقشه‌ی راهِ کل این جزوه است:
 
@@ -593,6 +682,16 @@ Storage Driver مسئول نحوه ذخیره و مدیریت لایه‌های 
 
 ### 🔷 مفهوم: Docker Engine Architecture (معماری موتور داکر)
 
+```mermaid
+graph RL
+  CLI["Docker CLI<br/>کلاینت"] -->|REST API| DKR["dockerd<br/>دیمن"]
+  DKR --> CTD["containerd<br/>مدیریت چرخه‌ی عمر"]
+  CTD --> RUN["shim + runc<br/>اجرای کانتینر"]
+  RUN --> CON["Container"]
+```
+
+> دستور شما در CLI از طریق REST API به `dockerd` می‌رسد؛ او کار را به `containerd` و سپس `runc` می‌سپارد تا کانتینر اجرا شود.
+
 🔸 تعریف کامل: Docker Engine نرم‌افزار اصلی‌ای است که کانتینرها را اجرا و مدیریت می‌کند و از معماری Client-Server پیروی می‌کند. سه جزء اصلی آن: Server همان دیمون داکر ( dockerd ) است؛ REST API که دستورها را به دیمون می‌رساند؛ و CLI یعنی رابط خط فرمان ( docker ). دیمون چهار چیز را مدیریت می‌کند: container، image، network و data volumes.
 
 🔸 لایه‌بندی کامل موتور: از بالا به پایین: Docker client (CLI) → Docker daemon (API و امکانات) → containerd (سرپرست کانتینر؛ start/stop/pause) → shim (فعال‌کننده‌ی کانتینرهای بدون دیمون) → runc (محیط اجرای کانتینر و رابط با کرنل) → کانتینرهای در حال اجرا.
@@ -756,6 +855,18 @@ root   15  0.0  0.2 43940 1768 pts/0 R+  04:53 0:00 ps aux
 ---
 
 ### 🔷 مفهوم: Docker Image Architecture (معماری لایه‌ای ایمیج)
+
+```mermaid
+graph TB
+  L5["لایه‌ی قابل‌نوشتن کانتینر (R/W)"]:::rw --> L4["CMD … — فقط‌خواندنی"]
+  L4 --> L3["COPY . /app — فقط‌خواندنی"]
+  L3 --> L2["RUN apt-get install … — فقط‌خواندنی"]
+  L2 --> L1["FROM ubuntu:22.04 — لایه‌ی پایه"]:::base
+  classDef rw fill:#15321f,stroke:#3fb950,color:#e6edf3;
+  classDef base fill:#3a2b10,stroke:#f0b340,color:#e6edf3;
+```
+
+> هر دستور Dockerfile یک لایه‌ی فقط‌خواندنی می‌سازد؛ این لایه‌ها بین ایمیج‌ها مشترک و کش می‌شوند. هنگام اجرا، یک لایه‌ی قابل‌نوشتنِ نازک روی آن‌ها قرار می‌گیرد.
 
 🔸 تعریف کامل: یک ایمیج داکر مجموعه‌ای از تمام فایل‌هایی است که یک برنامه‌ی اجرایی را می‌سازند (کد + کتابخانه‌ها + باینری‌ها + وابستگی‌ها). ایمیج از معماری لایه‌ای (Layered) پیروی می‌کند: یک Base Image در پایین (مثلاً Ubuntu) و لایه‌های افزوده روی آن (مثلاً «Add emacs»، «Add Apache») و در نهایت یک لایه‌ی نوشتنیِ کانتینر (Writable Container) در بالا.
 
