@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="آموزش داکر">
+  <rect width="512" height="512" rx="96" fill="#0d1117"/>
+  <rect x="40" y="40" width="432" height="432" rx="72" fill="none" stroke="#1c2230" stroke-width="6"/>
+  <!-- whale body -->
+  <g fill="#58a6ff">
+    <path d="M120 300h250c34 0 62-12 84-44 6 28-6 70-40 92-26 17-58 24-92 24h-96c-58 0-106-34-118-92 4 8 8 14 12 20z"/>
+    <ellipse cx="392" cy="232" rx="20" ry="26"/>
+  </g>
+  <!-- containers stacked on back -->
+  <g fill="#56d4dd">
+    <rect x="138" y="250" width="40" height="40" rx="5"/>
+    <rect x="184" y="250" width="40" height="40" rx="5"/>
+    <rect x="230" y="250" width="40" height="40" rx="5"/>
+    <rect x="276" y="250" width="40" height="40" rx="5"/>
+    <rect x="184" y="204" width="40" height="40" rx="5"/>
+    <rect x="230" y="204" width="40" height="40" rx="5"/>
+    <rect x="230" y="158" width="40" height="40" rx="5"/>
+  </g>
+  <!-- spout -->
+  <path d="M392 200c0-26 18-30 18-50s-16-22-16-22" fill="none" stroke="#f0b340" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="382" cy="226" r="6" fill="#0d1117"/>
+</svg>
