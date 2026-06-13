@@ -3,9 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آموزش داکر</title>
+<meta name="description" content="آموزش جامع داکر به زبان فارسی — از مفاهیم پایه تا استقرار در محیط تولید: ایمیج، کانتینر، ولیوم، شبکه، Dockerfile، Compose، Swarm و امنیت.">
+<meta name="theme-color" content="#0d1117" id="meta-theme">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="آموزش جامع داکر | مرجع فارسی">
+<meta property="og:description" content="راهنمای گام‌به‌گام Docker — از مفاهیم پایه تا استقرار در محیط تولید.">
+<meta property="og:type" content="website">
+<title>آموزش جامع داکر | مرجع فارسی Docker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%90%B3%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --bg:#0d1117;
@@ -35,10 +45,8 @@ body{
   text-align:right;
 }
 
-/* == LAYOUT == */
 .wrapper{display:flex;min-height:100vh}
 
-/* sidebar */
 .toc{
   width:260px;min-width:260px;
   background:var(--surface);
@@ -62,13 +70,11 @@ body{
 .toc a.l2{padding-right:28px;font-size:11.5px}
 .toc a.l3{padding-right:40px;font-size:11px;color:#555d6e}
 
-/* main */
 .main{
   margin-right:260px;max-width:920px;
   padding:32px 44px 80px;width:100%;
 }
 
-/* == BANNER == */
 .banner{
   background:linear-gradient(135deg,#161b22,#1a2332,#161b22);
   border:1px solid var(--border);border-radius:14px;
@@ -80,7 +86,6 @@ body{
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .tag{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:3px 12px;font-size:11px;color:var(--blue)}
 
-/* == HEADINGS == */
 h1{
   color:var(--gold);font-size:22px;font-weight:800;
   margin:48px 0 20px;padding:14px 18px;
@@ -100,12 +105,10 @@ h3{
   border-right:2px solid var(--green);border-radius:0 4px 4px 0;
 }
 
-/* == TEXT == */
 p{margin:10px 0;color:#c9d1d9}
 strong{color:#f0c050;font-weight:600}
 em{color:var(--cyan);font-style:normal}
 
-/* == CODE == */
 pre{
   background:var(--code-bg)!important;
   border:1px solid var(--border);border-radius:8px;
@@ -122,12 +125,10 @@ code{
 }
 pre code{background:transparent;padding:0;color:#c9d1d9;font-size:13px}
 
-/* syntax highlight in pre */
 pre .kw{color:#c678dd} pre .st{color:#98c379}
 pre .dt{color:#e5c07b} pre .dv{color:#d19a66}
 pre .co{color:#5c6370;font-style:italic}
 
-/* == TABLES == */
 table{
   width:100%;border-collapse:collapse;
   margin:18px 0;font-size:13.5px;
@@ -144,21 +145,17 @@ td{
 tr:nth-child(even) td{background:rgba(255,255,255,.02)}
 tr:hover td{background:rgba(88,166,255,.05)}
 
-/* == LISTS == */
 ul,ol{padding-right:22px;margin:10px 0}
 li{margin:5px 0;color:#c9d1d9;line-height:1.75}
 
-/* == HR == */
 hr{border:none;border-top:1px solid var(--border);margin:36px 0}
 
-/* == BLOCKQUOTE == */
 blockquote{
   background:var(--surface2);border-right:3px solid var(--blue);
   border-radius:0 6px 6px 0;padding:12px 16px;
   margin:12px 0;color:var(--muted);font-size:14px;
 }
 
-/* == SCROLL TOP == */
 .to-top{
   position:fixed;bottom:28px;left:28px;
   background:var(--gold);color:#000;border:none;
@@ -169,35 +166,524 @@ blockquote{
 }
 .to-top.show{display:flex}
 
-/* == RESPONSIVE == */
 @media(max-width:860px){
   .toc{display:none}
   .main{margin-right:0;padding:20px 16px}
 }
+
+:root{
+  --bg:#0d1117;
+  --surface:#161b22;
+  --surface-2:#1c2230;
+  --surface-3:#222c3a;
+  --border:#2a323d;
+  --border-soft:#21262d;
+  --gold:#f0b340;
+  --blue:#58a6ff;
+  --green:#3fb950;
+  --cyan:#56d4dd;
+  --red:#f85149;
+  --purple:#bc8cff;
+  --text:#e6edf3;
+  --text-soft:#c9d1d9;
+  --muted:#8b949e;
+  --faint:#6e7681;
+  --code-bg:#0b0f16;
+  --code-text:#c9d1d9;
+  --shadow:0 10px 34px rgba(0,0,0,.55);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+  --header-h:58px;
+  --toc-w:288px;
+}
+html[data-theme="light"]{
+  --bg:#f6f8fa;
+  --surface:#ffffff;
+  --surface-2:#f0f3f6;
+  --surface-3:#e7edf3;
+  --border:#d0d7de;
+  --border-soft:#e3e8ee;
+  --gold:#9a6700;
+  --blue:#0969da;
+  --green:#1a7f37;
+  --cyan:#0a7d96;
+  --red:#cf222e;
+  --purple:#8250df;
+  --text:#1f2328;
+  --text-soft:#32383f;
+  --muted:#59636e;
+  --faint:#818b96;
+  --code-bg:#0b0f16;        /* code stays dark in both themes */
+  --code-text:#c9d1d9;
+  --shadow:0 10px 34px rgba(140,149,159,.28);
+  --shadow-sm:0 2px 10px rgba(140,149,159,.22);
+}
+
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-size:16px;
+  line-height:1.95;
+  padding-top:var(--header-h);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease;
+}
+::selection{background:color-mix(in srgb,var(--blue) 32%,transparent)}
+
+*{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:var(--faint)}
+
+.progress-bar{
+  position:fixed;top:0;right:0;width:0;height:3px;z-index:300;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--gold));
+  transition:width .1s linear;
+}
+
+.topbar{
+  position:fixed;top:0;right:0;left:0;height:var(--header-h);z-index:250;
+  display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:saturate(170%) blur(12px);
+  -webkit-backdrop-filter:saturate(170%) blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-weight:800;font-size:16px;white-space:nowrap}
+.brand-logo{font-size:22px;line-height:1}
+.brand-text{background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.icon-btn{
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:38px;height:38px;border:1px solid transparent;border-radius:10px;
+  background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.icon-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.icon-btn svg{width:20px;height:20px}
+.menu-btn{display:none}
+
+.search-box{position:relative;display:flex;align-items:center;flex:1 1 auto;max-width:460px;margin:0 auto}
+.search-box .s-ico{position:absolute;right:13px;width:17px;height:17px;color:var(--faint);pointer-events:none}
+.search-box input{
+  width:100%;height:40px;padding:0 40px 0 40px;
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:all .15s;
+}
+.search-box input::placeholder{color:var(--faint)}
+.search-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+.search-kbd{position:absolute;left:10px;font-size:11px;color:var(--faint);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-family:inherit}
+
+.overlay{position:fixed;inset:0;z-index:235;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.25s}
+.overlay.show{opacity:1;visibility:visible}
+
+.wrapper{display:block}
+.toc{
+  width:var(--toc-w);min-width:var(--toc-w);z-index:245;
+  position:fixed;right:0;top:var(--header-h);height:calc(100vh - var(--header-h));
+  background:var(--surface);border-left:1px solid var(--border);
+  overflow-y:auto;overflow-x:hidden;padding:18px 10px 50px;
+  display:flex;flex-direction:column;
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+}
+.toc-head{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px 12px}
+.toc-list{display:flex;flex-direction:column;gap:1px}
+.toc a{
+  display:block;color:var(--muted);text-decoration:none;
+  font-size:13px;line-height:1.5;padding:7px 12px;border-radius:8px;
+  border-right:2px solid transparent;transition:background .12s,color .12s;
+}
+.toc a:hover{color:var(--text);background:var(--surface-2)}
+.toc a.l1{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--text-soft)}
+.toc a.l2{padding-right:22px;font-size:12.5px}
+.toc a.l3{padding-right:34px;font-size:12px;color:var(--faint)}
+.toc a.active{color:var(--gold);font-weight:600;background:color-mix(in srgb,var(--gold) 12%,transparent);border-right-color:var(--gold)}
+.toc a mark{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.toc a.hidden{display:none}
+.toc-empty{display:none;color:var(--faint);font-size:13px;text-align:center;padding:24px 12px}
+.toc-empty.show{display:block}
+
+.main{margin-right:var(--toc-w);max-width:920px;width:auto;padding:38px 56px 120px}
+
+h1,h2,h3{scroll-margin-top:78px}
+h1{
+  color:var(--gold);font-size:23px;font-weight:800;margin:54px 0 22px;padding:14px 18px;
+  background:color-mix(in srgb,var(--gold) 7%,transparent);
+  border:none;border-right:4px solid var(--gold);border-radius:0 10px 10px 0;
+}
+h2{
+  color:var(--blue);font-size:19px;font-weight:700;margin:44px 0 18px;padding:11px 16px;
+  background:color-mix(in srgb,var(--blue) 6%,transparent);
+  border-right:3px solid var(--blue);border-radius:0 8px 8px 0;
+}
+h3{
+  color:var(--green);font-size:16px;font-weight:600;margin:30px 0 12px;padding:9px 14px;
+  background:color-mix(in srgb,var(--green) 6%,transparent);
+  border-right:2px solid var(--green);border-radius:0 6px 6px 0;
+}
+p{color:var(--text-soft);margin:12px 0}
+strong{color:var(--gold);font-weight:700}
+em{color:var(--cyan);font-style:normal}
+
+.banner{
+  position:relative;overflow:hidden;margin-bottom:40px;padding:38px 40px;
+  background:radial-gradient(130% 150% at 100% 0%, color-mix(in srgb,var(--blue) 16%,transparent), transparent 56%), var(--surface);
+  border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sm);
+}
+.banner::after{content:"\1F433";position:absolute;left:30px;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:96px;opacity:.08;pointer-events:none}
+.banner-content{position:relative;z-index:1}
+.banner-eyebrow{display:inline-block;margin-bottom:14px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 30%,transparent);border-radius:20px}
+.banner h1{font-size:30px;font-weight:800;color:var(--gold);margin:0 0 10px;padding:0;background:none;border:none;border-radius:0}
+.banner p{max-width:560px;margin:0;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{padding:5px 13px;font-size:12px;color:var(--blue);background:var(--surface-2);border:1px solid var(--border);border-radius:20px;transition:.15s}
+.tag:hover{border-color:var(--blue);transform:translateY(-1px)}
+
+pre{
+  background:var(--code-bg)!important;border:1px solid #1c2230;border-radius:12px;
+  padding:18px 20px;margin:0;overflow-x:auto;direction:ltr;text-align:left;
+  font-size:13.5px;line-height:1.7;
+}
+.highlight{position:relative;margin:18px 0}
+code{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,'Consolas',monospace;
+  font-size:.86em;direction:ltr;display:inline-block;padding:2px 6px;border-radius:6px;
+  color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);
+}
+pre code{background:transparent;padding:0;color:var(--code-text);font-size:13.5px;display:inline}
+
+.copy-btn{
+  position:absolute;top:8px;left:8px;z-index:2;opacity:0;cursor:pointer;
+  display:flex;align-items:center;gap:5px;padding:5px 9px;font-size:11.5px;font-family:inherit;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;transition:.15s;
+}
+.highlight:hover .copy-btn,.copy-btn:focus{opacity:1}
+.copy-btn:hover{color:var(--text);background:var(--surface-3);border-color:var(--blue)}
+.copy-btn.done{color:var(--green);border-color:var(--green)}
+.copy-btn svg{width:13px;height:13px}
+
+.highlight .c,.highlight .c1,.highlight .cm,.highlight .co,.highlight .cp,.highlight .cs{color:#6fae6f;font-style:italic}
+.highlight .k,.highlight .kc,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .kt{color:#ff7b72}
+.highlight .o,.highlight .ow{color:#ff7b72}
+.highlight .s,.highlight .s1,.highlight .s2,.highlight .sb,.highlight .sc,.highlight .sd,.highlight .se,.highlight .sh,.highlight .si,.highlight .sx,.highlight .sr,.highlight .ss{color:#a5d6ff}
+.highlight .m,.highlight .mi,.highlight .mf,.highlight .mh,.highlight .mo,.highlight .il{color:#79c0ff}
+.highlight .nb,.highlight .bp{color:#ffa657}
+.highlight .nv,.highlight .vc,.highlight .vg,.highlight .vi{color:#ffa657}
+.highlight .nt{color:#7ee787}
+.highlight .nl{color:#79c0ff}
+.highlight .nf,.highlight .fm{color:#d2a8ff}
+.highlight .nc,.highlight .nn{color:#ffa657}
+.highlight .p,.highlight .n{color:var(--code-text)}
+.highlight .err{color:var(--code-text);background:none;border:none}
+.highlight .w{color:transparent}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:20px 0}
+.table-wrap table{margin:0}
+table{width:100%;margin:20px 0;font-size:14px;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+td,th{word-break:break-word;overflow-wrap:anywhere}
+th{background:var(--surface-2);color:var(--gold);padding:12px 15px;text-align:right;font-weight:700;border:none;border-bottom:1px solid var(--border)}
+td{padding:11px 15px;color:var(--text-soft);vertical-align:top;border:none;border-bottom:1px solid var(--border-soft)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+
+ul,ol{padding-right:24px;margin:12px 0}
+li{margin:6px 0;color:var(--text-soft)}
+li::marker{color:var(--blue)}
+hr{border:none;border-top:1px solid var(--border);margin:40px 0}
+blockquote{
+  margin:16px 0;padding:12px 18px;color:var(--text-soft);
+  background:color-mix(in srgb,var(--blue) 7%,transparent);
+  border-right:3px solid var(--blue);border-radius:0 10px 10px 0;
+}
+
+.to-top{
+  position:fixed;bottom:26px;left:26px;width:46px;height:46px;z-index:200;
+  border:none;border-radius:50%;background:var(--gold);color:#0d1117;font-size:20px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:transform .15s;
+}
+.to-top:hover{transform:translateY(-3px)}
+.to-top.show{display:flex}
+
+@media(max-width:1024px){
+  .toc{transform:translateX(100%);box-shadow:var(--shadow)}
+  .toc.open{transform:translateX(0)}
+  .main{margin-right:0;max-width:none;padding:32px 40px 110px}
+  .menu-btn{display:flex}
+  .search-kbd{display:none}
+}
+@media(max-width:860px){
+  .toc{display:flex}      /* cancel legacy display:none so the drawer works */
+}
+@media(max-width:600px){
+  body{font-size:15px}
+  .topbar{gap:8px;padding:0 12px}
+  .brand-text{display:none}
+  .main{padding:24px 18px 90px}
+  .banner{padding:26px 22px;border-radius:14px}
+  .banner h1{font-size:23px}
+  .banner::after{font-size:64px;left:14px}
+  h1{font-size:20px}h2{font-size:17px}h3{font-size:15px}
+}
+
+.skip-link{
+  position:fixed;top:8px;right:-9999px;z-index:400;
+  background:var(--blue);color:#fff;padding:10px 18px;border-radius:10px;
+  font-weight:700;text-decoration:none;box-shadow:var(--shadow);
+}
+.skip-link:focus{right:8px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.icon-btn:focus:not(:focus-visible),.copy-btn:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+h1,h2,h3{position:relative}
+.head-anchor{
+  opacity:0;margin-right:.45em;font-size:.62em;font-weight:700;vertical-align:middle;
+  text-decoration:none;color:var(--muted);transition:opacity .15s,color .15s;
+  -webkit-user-select:none;user-select:none;
+}
+h1:hover .head-anchor,h2:hover .head-anchor,h3:hover .head-anchor,.head-anchor:focus{opacity:.55}
+.head-anchor:hover{opacity:1;color:var(--blue)}
+.head-anchor.copied{opacity:1;color:var(--green)}
+.head-anchor.copied::after{content:" کپی شد ✓";font-size:.85em}
+
+.toc-group{display:flex;flex-direction:column}
+.toc-row{display:flex;align-items:center;gap:2px}
+.toc-row>a{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-caret{
+  flex:0 0 auto;width:24px;height:30px;display:flex;align-items:center;justify-content:center;
+  background:transparent;border:none;color:var(--faint);cursor:pointer;border-radius:6px;
+}
+.toc-caret:hover{background:var(--surface-2);color:var(--text)}
+.toc-caret svg{width:14px;height:14px;transition:transform .2s}
+.toc-group.collapsed .toc-caret svg{transform:rotate(-90deg)}
+.toc-children{display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.toc-group.collapsed .toc-children{display:none}
+.toc-list.searching .toc-children{display:flex!important}
+.toc-list.searching .toc-caret{visibility:hidden}
+
+.palette-backdrop{
+  position:fixed;inset:0;z-index:500;display:none;
+  background:rgba(1,4,9,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  padding:14vh 16px 16px;
+}
+.palette-backdrop.open{display:block}
+.palette{
+  max-width:640px;margin:0 auto;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;
+  display:flex;flex-direction:column;max-height:72vh;
+}
+.palette-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.palette-top svg{width:18px;height:18px;color:var(--faint);flex:0 0 auto}
+.palette-top input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:16px}
+.palette-top input::placeholder{color:var(--faint)}
+.palette-hint{font-size:11px;color:var(--faint);border:1px solid var(--border);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.palette-results{overflow-y:auto;padding:8px}
+.palette-empty{padding:28px 16px;text-align:center;color:var(--faint);font-size:14px}
+.pr-item{
+  display:block;width:100%;text-align:right;background:none;border:none;cursor:pointer;
+  padding:10px 12px;border-radius:10px;color:var(--text);font-family:inherit;
+}
+.pr-item:hover,.pr-item.sel{background:var(--surface-2)}
+.pr-item.sel{box-shadow:inset 0 0 0 1px var(--border)}
+.pr-sec{font-size:11.5px;color:var(--blue);margin-bottom:3px;font-weight:700}
+.pr-snip{font-size:13px;color:var(--text-soft);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr-snip mark,.pr-sec mark{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.palette-foot{display:flex;gap:14px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--border);font-size:11.5px;color:var(--faint)}
+.palette-foot kbd{border:1px solid var(--border);border-radius:5px;padding:1px 6px;background:var(--surface-2);font-family:inherit;font-size:11px}
+@keyframes dg-flash{0%,100%{background:transparent}25%{background:color-mix(in srgb,var(--gold) 24%,transparent)}}
+.dg-flash{animation:dg-flash 1.4s ease;border-radius:8px}
+
+.code-tools{position:absolute;top:8px;left:8px;z-index:3;display:flex;align-items:center;gap:6px}
+.highlight:hover .code-tools .copy-btn,.highlight:hover .code-tools .tool-btn,.code-tools .copy-btn:focus,.code-tools .tool-btn:focus{opacity:1}
+.copy-btn{position:static;top:auto;left:auto}
+.code-lang{
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--faint);background:var(--surface-2);border:1px solid var(--border);
+  border-radius:7px;padding:4px 8px;font-family:inherit;opacity:.85;
+}
+.tool-btn{
+  display:flex;align-items:center;gap:5px;opacity:0;cursor:pointer;
+  padding:5px 9px;font-size:11.5px;font-family:inherit;color:var(--muted);
+  background:var(--surface-2);border:1px solid var(--border);border-radius:8px;transition:.15s;
+}
+.tool-btn:hover{color:var(--text);background:var(--surface-3);border-color:var(--blue)}
+.tool-btn.on{color:var(--green);border-color:var(--green)}
+.tool-btn svg{width:13px;height:13px}
+pre.wrap,pre.wrap code{white-space:pre-wrap!important;word-break:break-word}
+
+.diagram{
+  margin:22px 0;padding:20px;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;overflow-x:auto;text-align:center;
+}
+.diagram svg{max-width:100%;height:auto}
+.diagram figcaption{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.dg-box{fill:var(--surface-2);stroke:var(--border)}
+.dg-accent{fill:color-mix(in srgb,var(--blue) 16%,transparent);stroke:var(--blue)}
+.dg-gold{fill:color-mix(in srgb,var(--gold) 16%,transparent);stroke:var(--gold)}
+.dg-green{fill:color-mix(in srgb,var(--green) 16%,transparent);stroke:var(--green)}
+.dg-t{fill:var(--text);font-size:13px;font-weight:600}
+.dg-s{fill:var(--muted);font-size:11px}
+.dg-line{stroke:var(--faint);stroke-width:1.5}
+.diagram marker path{fill:var(--faint)}
+.diagram text{font-family:'Vazirmatn','Tahoma',sans-serif}
+
+.cheat{
+  margin:8px 0 36px;padding:24px;border:1px solid var(--border);border-radius:16px;
+  background:radial-gradient(120% 130% at 0% 0%, color-mix(in srgb,var(--green) 12%,transparent), transparent 55%), var(--surface);
+}
+.cheat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cheat-head h2{margin:0;padding:0;background:none;border:none;color:var(--text);font-size:18px}
+.cheat-head a{font-size:13px;color:var(--blue);text-decoration:none;white-space:nowrap}
+.cheat-head a:hover{text-decoration:underline}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cheat-cell{background:var(--code-bg);border:1px solid #1c2230;border-radius:10px;padding:12px 14px}
+.cheat-cell h4{margin:0 0 8px;color:var(--gold);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.cheat-cell code{display:block;direction:ltr;text-align:left;background:none;color:var(--code-text);padding:2px 0;font-size:12.5px;border-radius:0}
+.cheat-cell code .o{color:var(--faint)}
+
+.search-trigger{
+  display:flex;align-items:center;gap:9px;width:100%;height:40px;
+  padding:0 12px;cursor:pointer;font-family:inherit;
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  color:var(--faint);transition:all .15s;text-align:right;
+}
+.search-trigger:hover{border-color:var(--blue)}
+.search-trigger .s-ico{position:static;width:17px;height:17px;flex:0 0 auto}
+.search-ph{flex:1;font-size:14px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media print{
+  .topbar,.toc,.overlay,.to-top,.progress-bar,.code-tools,.head-anchor,.skip-link,
+  .palette-backdrop,.cheat-head a,.toc-caret{display:none!important}
+  body{padding-top:0;background:#fff;color:#000;font-size:11pt}
+  .main{margin:0;max-width:100%;padding:0}
+  .banner,.cheat,.diagram,pre,table,blockquote{break-inside:avoid}
+  pre{white-space:pre-wrap!important;border:1px solid #ccc;background:#f6f8fa!important}
+  pre code{color:#111}
+  h1,h2,h3{color:#000;background:#fff;border-color:#999}
+  a{color:#000;text-decoration:none}
+}
+
+@media(max-width:600px){
+  .palette-backdrop{padding:8vh 10px 10px}
+  .code-lang{display:none}
+  .cheat{padding:18px}
+}
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#content">پرش به محتوای اصلی</a>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن فهرست مطالب" aria-expanded="false" aria-controls="toc">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#" id="brand"><span class="brand-logo">&#128051;</span><span class="brand-text">آموزش داکر</span></a>
+  <div class="search-box">
+    <button class="search-trigger" id="searchTrigger" aria-label="جستجو در کل راهنما (Ctrl یا Command به‌اضافه K)" aria-keyshortcuts="Control+K Meta+K /">
+      <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <span class="search-ph">جستجو در کل راهنما…</span>
+      <kbd class="search-kbd" id="kbdHint">Ctrl K</kbd>
+    </button>
+  </div>
+  <button class="icon-btn theme-btn" id="themeBtn" aria-label="تغییر پوسته روشن/تیره"></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="palette-backdrop" id="palette" role="dialog" aria-modal="true" aria-label="جستجو در راهنما">
+  <div class="palette">
+    <div class="palette-top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input type="text" id="paletteInput" placeholder="جستجوی دستور، مفهوم یا کلمه…" autocomplete="off" spellcheck="false" aria-label="عبارت جستجو" aria-controls="paletteResults">
+      <kbd class="palette-hint">Esc</kbd>
+    </div>
+    <div class="palette-results" id="paletteResults" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> حرکت</span>
+      <span><kbd>Enter</kbd> رفتن</span>
+      <span><kbd>Esc</kbd> بستن</span>
+    </div>
+  </div>
+</div>
+
 <div class="wrapper">
 
 <nav class="toc" id="toc">
-  <div class="toc-title">&#128209; فهرست مطالب</div>
-  <div id="toc-list"></div>
+  <div class="toc-head">فهرست مطالب</div>
+  <div id="toc-list" class="toc-list"></div>
+  <div class="toc-empty" id="tocEmpty">نتیجه‌ای یافت نشد</div>
 </nav>
 
 <div class="main" id="content">
 
   <div class="banner">
-    <h1 style="border:none;background:none;margin:0 0 8px;padding:0">&#128214; آموزش داکر</h1>
-    <p>راهنمای کامل Docker &mdash; از مفاهیم پایه تا استقرار سرویس‌ها در محیط تولید</p>
-    <div class="tags">
-      <span class="tag">&#128051; مفاهیم پایه</span>
-      <span class="tag">&#128230; Image &amp; Container</span>
-      <span class="tag">&#128190; Volume &amp; Network</span>
-      <span class="tag">&#128221; Dockerfile</span>
-      <span class="tag">&#9881; Compose &amp; Stack</span>
-      <span class="tag">&#128274; Security</span>
+    <div class="banner-content">
+      <span class="banner-eyebrow">&#128218; مرجع کامل فارسی</span>
+      <h1>آموزش جامع داکر</h1>
+      <p>راهنمای گام‌به‌گام Docker &mdash; از مفاهیم پایه تا استقرار سرویس‌ها در محیط تولید.</p>
+      <div class="tags">
+        <span class="tag">&#128051; مفاهیم پایه</span>
+        <span class="tag">&#128230; Image &amp; Container</span>
+        <span class="tag">&#128190; Volume &amp; Network</span>
+        <span class="tag">&#128221; Dockerfile</span>
+        <span class="tag">&#9881; Compose &amp; Stack</span>
+        <span class="tag">&#128274; Security</span>
+      </div>
     </div>
   </div>
+
+  <section class="cheat" aria-label="دستورهای پرکاربرد">
+    <div class="cheat-head">
+      <h2>&#9889; شروع سریع &mdash; دستورهای پرکاربرد</h2>
+      <a href="#_1">مشاهده‌ی فهرست کامل دستورها &larr;</a>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-cell">
+        <h4>&#128230; ایمیج</h4>
+        <code>docker pull nginx</code>
+        <code>docker images</code>
+        <code>docker build -t app .</code>
+        <code>docker rmi app</code>
+      </div>
+      <div class="cheat-cell">
+        <h4>&#128051; کانتینر</h4>
+        <code>docker run -d --name web nginx</code>
+        <code>docker ps -a</code>
+        <code>docker exec -it web bash</code>
+        <code>docker stop web</code>
+      </div>
+      <div class="cheat-cell">
+        <h4>&#128221; لاگ و بازرسی</h4>
+        <code>docker logs -f web</code>
+        <code>docker inspect web</code>
+        <code>docker stats</code>
+      </div>
+      <div class="cheat-cell">
+        <h4>&#9881; Compose</h4>
+        <code>docker compose up -d</code>
+        <code>docker compose ps</code>
+        <code>docker compose logs -f</code>
+        <code>docker compose down</code>
+      </div>
+      <div class="cheat-cell">
+        <h4>&#128190; ولیوم و شبکه</h4>
+        <code>docker volume create data</code>
+        <code>docker network create -d bridge net</code>
+        <code>docker network ls</code>
+      </div>
+      <div class="cheat-cell">
+        <h4>&#129529; پاک‌سازی</h4>
+        <code>docker system prune -a</code>
+        <code>docker image prune</code>
+        <code>docker container prune</code>
+      </div>
+    </div>
+  </section>
 
   <h1 id="docker-guide">📘 آموزش داکر</h1>
 
@@ -344,6 +830,31 @@ Continuous Deployment یک گام فراتر از Continuous Delivery است: د
 <hr />
 
 <h3 id="container-vs-vm">🔷 مفهوم: کانتینر در برابر ماشین مجازی (Container vs Virtual Machine)</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 250" role="img" aria-label="مقایسه‌ی ساختار کانتینر و ماشین مجازی">
+  <text x="535" y="20" text-anchor="middle" class="dg-t">ماشین مجازی (VM)</text>
+  <rect class="dg-box" x="380" y="34" width="150" height="80" rx="8"/>
+  <rect class="dg-accent" x="392" y="44" width="126" height="26" rx="5"/>
+  <text x="455" y="61" text-anchor="middle" class="dg-s">App A</text>
+  <text x="455" y="98" text-anchor="middle" class="dg-s">Guest OS</text>
+  <rect class="dg-box" x="540" y="34" width="150" height="80" rx="8"/>
+  <rect class="dg-accent" x="552" y="44" width="126" height="26" rx="5"/>
+  <text x="615" y="61" text-anchor="middle" class="dg-s">App B</text>
+  <text x="615" y="98" text-anchor="middle" class="dg-s">Guest OS</text>
+  <rect class="dg-gold" x="380" y="122" width="310" height="30" rx="6"/><text x="535" y="141" text-anchor="middle" class="dg-s">Hypervisor</text>
+  <rect class="dg-box" x="380" y="158" width="310" height="28" rx="6"/><text x="535" y="176" text-anchor="middle" class="dg-s">Host OS</text>
+  <rect class="dg-box" x="380" y="192" width="310" height="28" rx="6"/><text x="535" y="210" text-anchor="middle" class="dg-s">زیرساخت / سخت‌افزار</text>
+  <line x1="355" y1="28" x2="355" y2="220" class="dg-line" stroke-dasharray="4 5"/>
+  <text x="170" y="20" text-anchor="middle" class="dg-t">کانتینر (Container)</text>
+  <rect class="dg-green" x="20" y="58" width="95" height="56" rx="7"/><text x="67" y="91" text-anchor="middle" class="dg-s">App A</text>
+  <rect class="dg-green" x="123" y="58" width="95" height="56" rx="7"/><text x="170" y="91" text-anchor="middle" class="dg-s">App B</text>
+  <rect class="dg-green" x="226" y="58" width="95" height="56" rx="7"/><text x="273" y="91" text-anchor="middle" class="dg-s">App C</text>
+  <rect class="dg-accent" x="20" y="122" width="301" height="30" rx="6"/><text x="170" y="141" text-anchor="middle" class="dg-s">Docker Engine</text>
+  <rect class="dg-box" x="20" y="158" width="301" height="28" rx="6"/><text x="170" y="176" text-anchor="middle" class="dg-s">Host OS — کرنل مشترک</text>
+  <rect class="dg-box" x="20" y="192" width="301" height="28" rx="6"/><text x="170" y="210" text-anchor="middle" class="dg-s">زیرساخت / سخت‌افزار</text>
+</svg>
+<figcaption>کانتینرها کرنلِ میزبان را به اشتراک می‌گذارند و سبک‌اند؛ اما هر VM یک سیستم‌عاملِ مهمانِ کامل را به‌طور مجزا بوت می‌کند.</figcaption>
+</figure>
 <p>🔸 <strong>تعریف کامل:</strong>
 بسیاری داکر را با ماشین مجازی (VM) اشتباه می‌گیرند، اما این دو تفاوتی بنیادین دارند. یک <strong>ماشین مجازی</strong> روی نرم‌افزاری به نام <em>Hypervisor</em> اجرا می‌شود و هر VM یک سیستم‌عامل کاملِ مهمان (Guest OS) را به‌طور مستقل بوت می‌کند؛ یعنی هر VM یک کرنل جداگانه دارد. اما یک <strong>کانتینر</strong> سیستم‌عامل جداگانه‌ای بوت نمی‌کند؛ بلکه فقط فرایندهای برنامه را اجرا می‌کند و کرنلِ سیستم‌عاملِ میزبان (Host) را با سایر کانتینرها به اشتراک می‌گذارد.</p>
 <p>🔸 <strong>چرا وجود دارد؟</strong>
@@ -410,6 +921,19 @@ docker run hello-world</code></pre>
 <hr />
 
 <h3 id="docker-workflow">🔷 مفهوم: چرخه‌ی کار داکر (Docker Workflow)</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 205" role="img" aria-label="چرخه‌ی کار داکر از Dockerfile تا کانتینر">
+  <defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z"/></marker></defs>
+  <rect class="dg-box" x="560" y="56" width="145" height="58" rx="9"/><text x="632" y="82" text-anchor="middle" class="dg-t">Dockerfile</text><text x="632" y="101" text-anchor="middle" class="dg-s">دستورالعمل ساخت</text>
+  <rect class="dg-gold" x="320" y="56" width="145" height="58" rx="9"/><text x="392" y="82" text-anchor="middle" class="dg-t">Image</text><text x="392" y="101" text-anchor="middle" class="dg-s">قالب فقط‌خواندنی</text>
+  <rect class="dg-green" x="80" y="56" width="145" height="58" rx="9"/><text x="152" y="82" text-anchor="middle" class="dg-t">Container</text><text x="152" y="101" text-anchor="middle" class="dg-s">نمونه‌ی در حال اجرا</text>
+  <line x1="560" y1="85" x2="473" y2="85" class="dg-line" marker-end="url(#arw)"/><text x="516" y="46" text-anchor="middle" class="dg-s">build</text>
+  <line x1="320" y1="85" x2="233" y2="85" class="dg-line" marker-end="url(#arw)"/><text x="276" y="46" text-anchor="middle" class="dg-s">run</text>
+  <rect class="dg-accent" x="320" y="150" width="145" height="38" rx="9"/><text x="392" y="174" text-anchor="middle" class="dg-s">Registry (پوش/پول)</text>
+  <line x1="392" y1="114" x2="392" y2="150" class="dg-line" marker-end="url(#arw)"/><text x="423" y="136" text-anchor="middle" class="dg-s">push</text>
+</svg>
+<figcaption>با دستور <code>build</code> یک Dockerfile به Image تبدیل می‌شود و با <code>run</code> یک Image به Container؛ ایمیج‌ها در Registry ذخیره و به‌اشتراک گذاشته می‌شوند.</figcaption>
+</figure>
 <p>🔸 <strong>تعریف کامل:</strong>
 کار با داکر تقریباً همیشه از یک چرخه‌ی سه‌مرحله‌ای پیروی می‌کند که درک آن، نقشه‌ی راهِ کل این جزوه است:</p>
 <p>۱. <strong>Build (ساخت):</strong> از روی یک <code>Dockerfile</code>، یک <em>Image</em> می‌سازید (با دستور <code>docker build</code>).<br />
@@ -845,6 +1369,21 @@ runc یک container runtime سطح پایین (Low-Level Container Runtime) و �
 <p>اگر <code>Backing Filesystem</code> مقدار <code>ext4</code> نشان می‌دهد، نمی‌توانید از <code>--storage-opt size</code> استفاده کنید. باید فایل‌سیستم پارتیشن مربوطه را به xfs تغییر دهید.</p>
 <hr />
 <h3 id="docker-engine-architecture">🔷 مفهوم: Docker Engine Architecture (معماری موتور داکر)</h3>
+<figure class="diagram">
+<svg viewBox="0 0 720 150" role="img" aria-label="معماری موتور داکر از کلاینت تا runc">
+  <defs><marker id="arE" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z"/></marker></defs>
+  <rect class="dg-accent" x="586" y="46" width="120" height="56" rx="9"/><text x="646" y="70" text-anchor="middle" class="dg-t">Docker CLI</text><text x="646" y="89" text-anchor="middle" class="dg-s">کلاینت</text>
+  <rect class="dg-gold" x="446" y="46" width="120" height="56" rx="9"/><text x="506" y="70" text-anchor="middle" class="dg-t">dockerd</text><text x="506" y="89" text-anchor="middle" class="dg-s">دیمن + REST API</text>
+  <rect class="dg-box" x="306" y="46" width="120" height="56" rx="9"/><text x="366" y="70" text-anchor="middle" class="dg-t">containerd</text><text x="366" y="89" text-anchor="middle" class="dg-s">مدیریت چرخه‌ی عمر</text>
+  <rect class="dg-box" x="166" y="46" width="120" height="56" rx="9"/><text x="226" y="70" text-anchor="middle" class="dg-t">shim + runc</text><text x="226" y="89" text-anchor="middle" class="dg-s">اجرای کانتینر</text>
+  <rect class="dg-green" x="26" y="46" width="120" height="56" rx="9"/><text x="86" y="78" text-anchor="middle" class="dg-t">Container</text>
+  <line x1="586" y1="74" x2="569" y2="74" class="dg-line" marker-end="url(#arE)"/>
+  <line x1="446" y1="74" x2="429" y2="74" class="dg-line" marker-end="url(#arE)"/>
+  <line x1="306" y1="74" x2="289" y2="74" class="dg-line" marker-end="url(#arE)"/>
+  <line x1="166" y1="74" x2="149" y2="74" class="dg-line" marker-end="url(#arE)"/>
+</svg>
+<figcaption>دستور شما در CLI از طریق REST API به <code>dockerd</code> می‌رسد؛ او کار را به <code>containerd</code> و سپس <code>runc</code> می‌سپارد تا کانتینر اجرا شود.</figcaption>
+</figure>
 <p>🔸 <strong>تعریف کامل:</strong>
 Docker Engine نرم‌افزار اصلی‌ای است که کانتینرها را اجرا و مدیریت می‌کند و از معماری <strong>Client-Server</strong> پیروی می‌کند. سه جزء اصلی آن: <strong>Server</strong> همان دیمون داکر (<code>dockerd</code>) است؛ <strong>REST API</strong> که دستورها را به دیمون می‌رساند؛ و <strong>CLI</strong> یعنی رابط خط فرمان (<code>docker</code>). دیمون چهار چیز را مدیریت می‌کند: container، image، network و data volumes.</p>
 <p>🔸 <strong>لایه‌بندی کامل موتور:</strong>
@@ -1031,6 +1570,16 @@ docker<span class="w"> </span>rmi<span class="w"> </span>a24bb4013296
 
 <hr />
 <h3 id="docker-image-architecture">🔷 مفهوم: Docker Image Architecture (معماری لایه‌ای ایمیج)</h3>
+<figure class="diagram">
+<svg viewBox="0 0 460 270" role="img" aria-label="لایه‌های ایمیج داکر">
+  <rect class="dg-green" x="60" y="26" width="340" height="40" rx="7" stroke-dasharray="5 4"/><text x="230" y="51" text-anchor="middle" class="dg-s">لایه‌ی قابل‌نوشتن کانتینر (R/W)</text>
+  <rect class="dg-box" x="60" y="74" width="340" height="36" rx="6"/><text x="230" y="97" text-anchor="middle" class="dg-s">CMD ["nginx"] — فقط‌خواندنی</text>
+  <rect class="dg-box" x="60" y="118" width="340" height="36" rx="6"/><text x="230" y="141" text-anchor="middle" class="dg-s">COPY . /app — فقط‌خواندنی</text>
+  <rect class="dg-box" x="60" y="162" width="340" height="36" rx="6"/><text x="230" y="185" text-anchor="middle" class="dg-s">RUN apt-get install … — فقط‌خواندنی</text>
+  <rect class="dg-gold" x="60" y="206" width="340" height="38" rx="6"/><text x="230" y="230" text-anchor="middle" class="dg-s">FROM ubuntu:22.04 — لایه‌ی پایه</text>
+</svg>
+<figcaption>هر دستور Dockerfile یک لایه‌ی فقط‌خواندنی می‌سازد؛ این لایه‌ها بین ایمیج‌ها مشترک و کش می‌شوند. هنگام اجرا، یک لایه‌ی قابل‌نوشتن نازک روی آن‌ها قرار می‌گیرد.</figcaption>
+</figure>
 <p>🔸 <strong>تعریف کامل:</strong>
 یک ایمیج داکر مجموعه‌ای از تمام فایل‌هایی است که یک برنامه‌ی اجرایی را می‌سازند (کد + کتابخانه‌ها + باینری‌ها + وابستگی‌ها). ایمیج از معماری <strong>لایه‌ای (Layered)</strong> پیروی می‌کند: یک Base Image در پایین (مثلاً Ubuntu) و لایه‌های افزوده روی آن (مثلاً «Add emacs»، «Add Apache») و در نهایت یک لایه‌ی نوشتنیِ کانتینر (Writable Container) در بالا.</p>
 <p>🔸 <strong>ویژگی‌های لایه‌ها:</strong>
@@ -3407,27 +3956,302 @@ export DOCKER_CONTENT_TRUST=1            <span class="co"># فعال‌سازی 
 <button class="to-top" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
 
 <script>
-// Build TOC
 (function(){
-  var c=document.getElementById('content');
-  var t=document.getElementById('toc-list');
-  var hh=c.querySelectorAll('h1,h2,h3');
-  hh.forEach(function(h,i){
-    if(!h.id) h.id='s'+i;
-    var a=document.createElement('a');
-    a.href='#'+h.id;
-    a.textContent=h.textContent.replace(/^[\u{1F4D8}\u{1F4D6}#\s]+/u,'').substring(0,60);
-    if(h.tagName==='H2') a.className='l2';
-    if(h.tagName==='H3') a.className='l3';
-    t.appendChild(a);
-  });
-})();
+  var content = document.getElementById('content');
+  var tocList = document.getElementById('toc-list');
+  var toc     = document.getElementById('toc');
+  var overlay = document.getElementById('overlay');
+  var progress= document.getElementById('progressBar');
+  var topBtn  = document.getElementById('topBtn');
+  var menuBtn = document.getElementById('menuBtn');
 
-// Scroll button
-var btn=document.getElementById('topBtn');
-window.addEventListener('scroll',function(){
-  btn.classList.toggle('show',window.scrollY>300);
-});
+  function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function escHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function hl(text, terms){
+    var safe = escHtml(text);
+    terms.forEach(function(t){
+      if(!t) return;
+      safe = safe.replace(new RegExp("("+escRe(escHtml(t))+")","ig"), "$1");
+    });
+    return safe.replace(//g,"<mark>").replace(//g,"</mark>");
+  }
+
+  var ICO = {
+    sun:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    caret:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    wrap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h13a3 3 0 0 1 0 6h-4m0 0l2-2m-2 2l2 2M4 17h5"/></svg>'
+  };
+
+  var heads = [].slice.call(content.querySelectorAll('h1,h2,h3'))
+                .filter(function(h){ return !h.closest('.banner'); });
+  var links = [], byId = {};
+  var curChildren = null, curGroup = null;
+
+  heads.forEach(function(h,i){
+    if(!h.id) h.id = 'sec-' + i;
+    var lvl = h.tagName === 'H1' ? 'l1' : h.tagName === 'H2' ? 'l2' : 'l3';
+    var txt = h.textContent.replace(/^[\s#]+/, '').trim();
+    var a = document.createElement('a');
+    a.href = '#' + h.id; a.className = lvl;
+    a.textContent = txt; a.dataset.label = txt; a.dataset.target = h.id;
+    links.push(a); byId[h.id] = a;
+
+    if(lvl === 'l2'){
+      curGroup = document.createElement('div'); curGroup.className = 'toc-group collapsed';
+      var row = document.createElement('div'); row.className = 'toc-row';
+      var caret = document.createElement('button');
+      caret.className = 'toc-caret'; caret.type = 'button';
+      caret.setAttribute('aria-label','باز/بستن این بخش'); caret.innerHTML = ICO.caret;
+      (function(g,c){ c.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); g.classList.toggle('collapsed'); }); })(curGroup, caret);
+      row.appendChild(a); row.appendChild(caret);
+      curChildren = document.createElement('div'); curChildren.className = 'toc-children';
+      curGroup.appendChild(row); curGroup.appendChild(curChildren);
+      tocList.appendChild(curGroup);
+    } else if(lvl === 'l3' && curChildren){
+      curChildren.appendChild(a);
+    } else {
+      tocList.appendChild(a); // l1 or stray l3
+    }
+
+    var anc = document.createElement('a');
+    anc.className = 'head-anchor'; anc.href = '#' + h.id; anc.textContent = '#';
+    anc.setAttribute('aria-label','کپی پیوند به این بخش');
+    anc.addEventListener('click', function(e){
+      e.preventDefault();
+      var url = location.href.split('#')[0] + '#' + h.id;
+      try { history.replaceState(null, '', '#' + h.id); } catch(_){}
+      h.scrollIntoView({behavior:'smooth', block:'start'});
+      copyText(url);
+      anc.classList.add('copied');
+      setTimeout(function(){ anc.classList.remove('copied'); }, 1400);
+    });
+    h.appendChild(anc);
+  });
+  // hide carets for empty groups
+  tocList.querySelectorAll('.toc-group').forEach(function(g){
+    if(!g.querySelector('.toc-children a')){ g.classList.remove('collapsed'); var c=g.querySelector('.toc-caret'); if(c) c.style.display='none'; }
+  });
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function(){});
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+  }
+
+  function openDrawer(){ toc.classList.add('open'); overlay.classList.add('show'); menuBtn.setAttribute('aria-expanded','true'); }
+  function closeDrawer(){ toc.classList.remove('open'); overlay.classList.remove('show'); menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', function(){ toc.classList.contains('open') ? closeDrawer() : openDrawer(); });
+  overlay.addEventListener('click', closeDrawer);
+  links.forEach(function(a){ a.addEventListener('click', function(){ if(window.innerWidth <= 1024) closeDrawer(); }); });
+  document.getElementById('brand').addEventListener('click', function(e){
+    e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); closeDrawer();
+  });
+
+  var activeId = null;
+  function onScroll(){
+    var st   = window.scrollY || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (docH > 0 ? (st / docH * 100) : 0) + '%';
+    topBtn.classList.toggle('show', st > 400);
+
+    var cur = heads.length ? heads[0].id : null;
+    for(var i=0; i<heads.length; i++){
+      if(heads[i].getBoundingClientRect().top <= 120) cur = heads[i].id; else break;
+    }
+    if(cur !== activeId){
+      if(activeId && byId[activeId]){ byId[activeId].classList.remove('active'); byId[activeId].removeAttribute('aria-current'); }
+      activeId = cur;
+      var al = byId[cur];
+      if(al){
+        al.classList.add('active'); al.setAttribute('aria-current','true');
+        var grp = al.closest('.toc-group'); if(grp) grp.classList.remove('collapsed');
+        var r = al.getBoundingClientRect(), t = toc.getBoundingClientRect();
+        if(r.top < t.top + 56 || r.bottom > t.bottom - 16) al.scrollIntoView({block:'center'});
+      }
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ requestAnimationFrame(function(){ onScroll(); ticking=false; }); ticking=true; }
+  }, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var pal       = document.getElementById('palette');
+  var palInput  = document.getElementById('paletteInput');
+  var palResults= document.getElementById('paletteResults');
+  var trigger   = document.getElementById('searchTrigger');
+
+  // build a lightweight index in document order
+  var index = [];
+  (function(){
+    var cur = { id: heads.length ? heads[0].id : 'content', title: 'مقدمه' };
+    var nodes = content.querySelectorAll('h1,h2,h3,p,li,td,th,pre,blockquote');
+    nodes.forEach(function(el){
+      if(el.closest('.banner') || el.closest('.cheat') || el.closest('.toc')) return;
+      var tag = el.tagName.toLowerCase();
+      var text = (el.innerText || el.textContent || '').replace(/\s+/g,' ').trim();
+      if(!text) return;
+      if(tag === 'h1' || tag === 'h2' || tag === 'h3'){
+        cur = { id: el.id, title: text.replace(/#$/,'').trim() };
+        index.push({ el: el, sec: cur, text: cur.title, isHead: true });
+      } else {
+        index.push({ el: el, sec: cur, text: text, isHead: false });
+      }
+    });
+  })();
+
+  var palItems = [], palSel = -1;
+  function snippet(text, terms){
+    var lower = text.toLowerCase(), at = -1;
+    for(var i=0;i<terms.length;i++){ var p = lower.indexOf(terms[i]); if(p>=0 && (at<0||p<at)) at = p; }
+    if(at < 0) at = 0;
+    var start = Math.max(0, at - 48);
+    var s = (start>0?'…':'') + text.slice(start, start + 150) + (start+150<text.length?'…':'');
+    return s;
+  }
+  function runSearch(){
+    var q = palInput.value.trim().toLowerCase();
+    palResults.innerHTML = ''; palItems = []; palSel = -1;
+    if(!q){ palResults.innerHTML = '<div class="palette-empty">برای جستجو در میان دستورها و مفاهیم تایپ کنید…</div>'; return; }
+    var terms = q.split(/\s+/).filter(Boolean);
+    var hits = [];
+    for(var i=0;i<index.length;i++){
+      var b = index[i], lt = b.text.toLowerCase(), ok = true, score = 0;
+      for(var j=0;j<terms.length;j++){ var pos = lt.indexOf(terms[j]); if(pos<0){ ok=false; break; } score += (pos<40?3:1); }
+      if(!ok) continue;
+      if(b.isHead) score += 12;
+      if(lt === q) score += 20;
+      hits.push({ b: b, score: score });
+      if(hits.length > 400) break;
+    }
+    hits.sort(function(a,b){ return b.score - a.score; });
+    hits = hits.slice(0, 40);
+    if(!hits.length){ palResults.innerHTML = '<div class="palette-empty">نتیجه‌ای برای «'+ hl(q,[]) +'» پیدا نشد.</div>'; return; }
+    hits.forEach(function(h){
+      var it = document.createElement('button');
+      it.type = 'button'; it.className = 'pr-item'; it.setAttribute('role','option');
+      var secHtml = hl(h.b.sec.title || '', terms);
+      var snipHtml = h.b.isHead ? '<div class="pr-snip">رفتن به این بخش</div>'
+                                : '<div class="pr-snip">'+ hl(snippet(h.b.text, terms), terms) +'</div>';
+      it.innerHTML = '<div class="pr-sec">'+ (h.b.isHead?'§ ':'') + secHtml +'</div>' + snipHtml;
+      it.addEventListener('click', function(){ gotoResult(h.b); });
+      it.addEventListener('mousemove', function(){ select(palItems.indexOf(it)); });
+      palResults.appendChild(it); palItems.push(it);
+    });
+    select(0);
+  }
+  function select(i){
+    if(!palItems.length) return;
+    if(i<0) i=0; if(i>=palItems.length) i=palItems.length-1;
+    if(palSel>=0 && palItems[palSel]) palItems[palSel].classList.remove('sel');
+    palSel = i; palItems[i].classList.add('sel');
+    palItems[i].scrollIntoView({block:'nearest'});
+  }
+  function gotoResult(b){
+    closePalette();
+    try { history.replaceState(null,'','#'+(b.sec.id||'')); } catch(_){}
+    b.el.scrollIntoView({behavior:'smooth', block:'center'});
+    b.el.classList.add('dg-flash');
+    setTimeout(function(){ b.el.classList.remove('dg-flash'); }, 1500);
+  }
+  function openPalette(){
+    pal.classList.add('open'); document.body.style.overflow = 'hidden';
+    palInput.value = ''; runSearch(); setTimeout(function(){ palInput.focus(); }, 30);
+  }
+  function closePalette(){ pal.classList.remove('open'); document.body.style.overflow = ''; }
+  trigger.addEventListener('click', openPalette);
+  palInput.addEventListener('input', runSearch);
+  pal.addEventListener('click', function(e){ if(e.target === pal) closePalette(); });
+  palInput.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); select(palSel+1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); select(palSel-1); }
+    else if(e.key === 'Enter'){ e.preventDefault(); if(palSel>=0 && palItems[palSel]) palItems[palSel].click(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea';
+    if((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)){
+      e.preventDefault(); pal.classList.contains('open') ? closePalette() : openPalette();
+    } else if(e.key === '/' && !typing){
+      e.preventDefault(); openPalette();
+    } else if(e.key === 'Escape'){
+      if(pal.classList.contains('open')) closePalette();
+      closeDrawer();
+    }
+  });
+
+  var themeBtn = document.getElementById('themeBtn');
+  var metaTheme = document.getElementById('meta-theme');
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.innerHTML = (t === 'light') ? ICO.moon : ICO.sun;
+    if(metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f6f8fa' : '#0d1117');
+  }
+  var stored = null; try { stored = localStorage.getItem('dg-theme'); } catch(e){}
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  applyTheme(stored || (mq && mq.matches ? 'light' : 'dark'));
+  if(mq && mq.addEventListener){
+    mq.addEventListener('change', function(ev){
+      var manual = null; try { manual = localStorage.getItem('dg-theme'); } catch(e){}
+      if(!manual) applyTheme(ev.matches ? 'light' : 'dark');
+    });
+  }
+  themeBtn.addEventListener('click', function(){
+    var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(t); try { localStorage.setItem('dg-theme', t); } catch(e){}
+  });
+  // mac users see ⌘K
+  try { if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)){ var k=document.getElementById('kbdHint'); if(k) k.textContent='⌘K'; } } catch(e){}
+
+  content.querySelectorAll('table').forEach(function(tbl){
+    if(tbl.parentElement && tbl.parentElement.classList.contains('table-wrap')) return;
+    var wrap = document.createElement('div'); wrap.className = 'table-wrap';
+    tbl.parentNode.insertBefore(wrap, tbl); wrap.appendChild(tbl);
+  });
+
+  function detectLang(t){
+    var s = t.trim();
+    if(/^\s*FROM\s+\S/im.test(s) || /^\s*(RUN|CMD|ENTRYPOINT|COPY|ADD|WORKDIR|EXPOSE|ENV|ARG|LABEL|VOLUME|USER|HEALTHCHECK)\s/m.test(s)) return 'dockerfile';
+    if(/^\s*(version|services|volumes|networks|deploy|configs|secrets)\s*:/im.test(s)) return 'yaml';
+    if(/^\s*\{[\s\S]*\}\s*$/.test(s) && /["']?\w+["']?\s*:/.test(s)) return 'json';
+    if(/\b(docker|docker-compose|sudo|apt|yum|systemctl|curl|wget|bash|sh|cd|ls|cat|echo|export|vim|trivy|kubectl)\b/.test(s)) return 'bash';
+    return '';
+  }
+  content.querySelectorAll('.highlight').forEach(function(block){
+    var pre = block.querySelector('pre'); if(!pre) return;
+    var code = block.querySelector('code') || pre;
+    var text = code.innerText;
+    var tools = document.createElement('div'); tools.className = 'code-tools';
+
+    var lang = detectLang(text);
+    if(lang){ var badge = document.createElement('span'); badge.className = 'code-lang'; badge.textContent = lang; tools.appendChild(badge); }
+
+    var wrapBtn = document.createElement('button');
+    wrapBtn.type='button'; wrapBtn.className='tool-btn'; wrapBtn.title='شکستن خطوط بلند'; wrapBtn.setAttribute('aria-label','شکستن خطوط بلند');
+    wrapBtn.innerHTML = ICO.wrap;
+    wrapBtn.addEventListener('click', function(){ pre.classList.toggle('wrap'); wrapBtn.classList.toggle('on', pre.classList.contains('wrap')); });
+    tools.appendChild(wrapBtn);
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type='button'; copyBtn.className='copy-btn'; copyBtn.innerHTML = ICO.copy + '<span>کپی</span>';
+    copyBtn.addEventListener('click', function(){
+      copyText(text.replace(/\n+$/,''));
+      copyBtn.classList.add('done'); copyBtn.innerHTML = ICO.check + '<span>کپی شد</span>';
+      setTimeout(function(){ copyBtn.classList.remove('done'); copyBtn.innerHTML = ICO.copy + '<span>کپی</span>'; }, 1600);
+    });
+    tools.appendChild(copyBtn);
+    block.appendChild(tools);
+  });
+
+  if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
 </script>
 </body>
 </html>
